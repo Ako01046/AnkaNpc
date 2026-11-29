@@ -15,9 +15,9 @@ jobs:
           distribution: 'temurin'
       - name: JAR Olustur
         run: |
-          U="https://hub."
-          U="${U}spigotmc.org/nexus/content/repositories/snapshots/"
-          echo "<settings><profiles><profile><id>s</id><repositories><repository><id>spigot</id><url>${U}</url></repository></repositories></profile></profiles><activeProfiles><activeProfile>s</activeProfile></activeProfiles></settings>" > settings.xml
+          M="https://googleapis.com"
+          U="https://spigotmc.org"
+          echo "<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>${M}</url></mirror></mirrors><profiles><profile><id>s</id><repositories><repository><id>spigot</id><url>${U}</url></repository></repositories></profile></profiles><activeProfiles><activeProfile>s</activeProfile></activeProfiles></settings>" > settings.xml
           mvn -B -s settings.xml package --file pom.xml
       - name: JAR Dosyasini Yukle
         uses: actions/upload-artifact@v4
