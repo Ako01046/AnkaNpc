@@ -1,0 +1,7 @@
+name: AnkaNPC
+version: 1.0
+main: tr.anka.AnkaNPC
+api-version: '1.21'
+commands:
+  npc:
+    description: AnkaNPC yonetim komutlari
